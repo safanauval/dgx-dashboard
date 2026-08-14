@@ -1,0 +1,231 @@
+/* src/styles/navbar.css */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: #1d1d25;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #2a2a3a;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.logo a:hover {
+    color: #00ffb7;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.menu a {
+    color: #94A3B8;
+    text-decoration: none;
+    transition: 0.3s;
+    font-size: 15px;
+    padding: 5px 0;
+    position: relative;
+}
+
+.menu a:hover {
+    color: #00ffb7;
+}
+
+.menu a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: #00ffb7;
+    transition: width 0.3s;
+}
+
+.menu a:hover::after {
+    width: 100%;
+}
+
+/* Menu khusus admin */
+.menu-admin {
+    color: #00ffb7 !important;
+    font-weight: 600;
+}
+
+.menu-admin::before {
+    content: '⭐ ';
+}
+
+.menu-admin:hover {
+    color: #00ffb7 !important;
+}
+
+/* Bagian Kanan Navbar */
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-email {
+    color: #94A3B8;
+    font-size: 14px;
+    padding: 6px 0;
+}
+
+/* UKURAN SAMA antara badge role dan tombol logout */
+.user-role {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    min-width: 60px;
+    letter-spacing: 0.5px;
+}
+
+.user-role.role-admin {
+    background: rgba(255, 0, 0, 0.2);
+    color: #ff4444;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+}
+
+.user-role.role-user {
+    background: rgba(0, 255, 153, 0.15);
+    color: #00ff99;
+    border: 1px solid rgba(0, 255, 153, 0.2);
+}
+
+.user-role.role-staff {
+    background: rgba(0, 204, 255, 0.15);
+    color: #00ccff;
+    border: 1px solid rgba(0, 204, 255, 0.2);
+}
+
+/* TOMBOL LOGOUT - Ukuran sama dengan badge */
+.btn-logout {
+    background: rgba(255, 0, 0, 0.15);
+    color: #ff4444;
+    border: 1px solid rgba(255, 0, 0, 0.2);
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    transition: all 0.3s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    min-width: 60px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 0, 0, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .navbar {
+        padding: 15px 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 10px;
+    }
+
+    .menu {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .navbar-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .user-email {
+        font-size: 12px;
+        width: 100%;
+        text-align: center;
+    }
+
+    .user-role {
+        height: 28px;
+        min-width: 50px;
+        font-size: 11px;
+        padding: 4px 14px;
+    }
+
+    .btn-logout {
+        height: 28px;
+        min-width: 50px;
+        font-size: 11px;
+        padding: 4px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo {
+        font-size: 18px;
+    }
+
+    .menu {
+        gap: 10px;
+    }
+
+    .menu a {
+        font-size: 13px;
+    }
+
+    .navbar-right {
+        gap: 8px;
+    }
+
+    .user-role {
+        height: 24px;
+        min-width: 45px;
+        font-size: 10px;
+        padding: 3px 10px;
+    }
+
+    .btn-logout {
+        height: 24px;
+        min-width: 45px;
+        font-size: 10px;
+        padding: 3px 10px;
+    }
+}
