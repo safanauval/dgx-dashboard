@@ -3,7 +3,7 @@ import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
-  base: '/dgxa100-dashboard/login',
+  base: './', // ATAU gunakan: base: '/dgxa100-dashboard/'
   plugins: [react(), tailwindcss()],
   server: {
     proxy: {
