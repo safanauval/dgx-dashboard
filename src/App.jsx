@@ -94,25 +94,10 @@ function App() {
     <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         {/* LOGIN - Route PUBLIK */}
-        <Route path="/login" element={<Login />} />
+        <Route path="/" element={<Login />} />
 
         {/* UNAUTHORIZED - Route publik */}
         <Route path="/unauthorized" element={<Unauthorized />} />
-
-        {/* ROOT - Redirect ke home atau users berdasarkan role */}
-        <Route 
-          path="/" 
-          element={
-            <Navigate 
-              to={
-                JSON.parse(localStorage.getItem('user') || '{}').role === 'admin' 
-                  ? '/users' 
-                  : '/home'
-              } 
-              replace 
-            />
-          } 
-        />
 
         {/* HOME - USER */}
         <Route
